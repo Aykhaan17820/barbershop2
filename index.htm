@@ -1,0 +1,193 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Барбершоп</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="menu">
+    <button onclick="show('home')">Главная</button>
+    <button onclick="show('services')">Услуги</button>
+    <button onclick="show('gallery')">Галерея</button>
+    <button onclick="show('contacts')">Контакты</button>
+</div>
+
+<!-- Главная -->
+<div id="home" class="page active">
+    <h1>✂️ Барбершоп "Брут"</h1>
+    <img src="https://sun9-62.userapi.com/c627623/v627623518/63f87/CRNvop6TnYM.jpg">
+    <h2>Наши преимущества</h2>
+    <ul>
+        <li>Мужские стрижки</li>
+        <li>Опытные мастера</li>
+        <li>Бесплатный кофе</li>
+    </ul>
+    <h2>Прайс</h2>
+    <table>
+        <tr><th>Услуга</th><th>Цена</th></tr>
+        <tr><td>Стрижка</td><td>1500 ₽</td></tr>
+        <tr><td>Стрижка + борода</td><td>2500 ₽</td></tr>
+        <tr><td>Бритьё</td><td>2000 ₽</td></tr>
+    </table>
+    <button class="btn" onclick="alert('Звоните: +7 (999) 123-45-67')">Записаться</button>
+</div>
+
+<!-- Услуги -->
+<div id="services" class="page">
+    <h1>Услуги</h1>
+    <img src="https://theortizbarbershop.com/wp-content/uploads/2022/12/client-doing-hair-cut-at-barber-shop-salon-knowing-how-to-ask-for-a-haircut.jpg">
+    <table>
+        <tr><th>Услуга</th><th>Время</th><th>Цена</th></tr>
+        <tr><td>Стрижка</td><td>30 мин</td><td>1500 ₽</td></tr>
+        <tr><td>Модельная</td><td>45 мин</td><td>2000 ₽</td></tr>
+        <tr><td>Борода</td><td>20 мин</td><td>1000 ₽</td></tr>
+        <tr><td>Комплекс</td><td>60 мин</td><td>2500 ₽</td></tr>
+    </table>
+    <button class="btn" onclick="alert('Скидка 10% на первый визит!')">Скидка</button>
+</div>
+
+<!-- Галерея -->
+<div id="gallery" class="page">
+    <h1>Наши работы</h1>
+    <img src="https://static.tildacdn.com/tild6438-6563-4438-a132-663437636631/AirBrush_20210211182.jpeg">
+    <img src="https://static.tildacdn.com/tild6637-3633-4166-a661-356165303034/IMG_20201207_204049_.jpeg">
+    <img src="https://cdn.forbes.ru/forbes-static/c/1216x684/new/2026/05/1-TASS-88000939-6a180152db2ad.jpg">
+    <ul>
+        <li>Антон Белов: "Отлично!"</li>
+        <li>Максим Троцкий: "Лучший барбершоп"</li>
+        <li>Артемий Лебедев: "Отличный сервис, рекомендую👍"</li>
+    </ul>
+    <button class="btn" onclick="alert('Спасибо!')">Поставить лайк</button>
+</div>
+
+<!-- Контакты -->
+<div id="contacts" class="page">
+    <h1>Контакты</h1>
+    <img src="https://astrum-estate.ru/media/Превью_Новости_760x560_Б_01_K77YcBO.webp">
+    <h2>Адрес</h2>
+    <p>Москва, ул. Брутальная, 15</p>
+    <h2>Телефон</h2>
+    <p>+7 (999) 123-45-67</p>
+    <h2>Режим работы</h2>
+    <ul>
+        <li>Пн-Пт: 10:00 - 22:00</li>
+        <li>Сб-Вс: 11:00 - 21:00</li>
+    </ul>
+    <h2>Запись</h2>
+    <input type="text" placeholder="Ваше имя">
+    <input type="email" placeholder="Ваш Email">
+    <button class="btn" onclick="alert('Мы вам перезвоним!')">Отправить</button>
+</div>
+
+<script>
+    function show(pageId) {
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        document.getElementById(pageId).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
+
+body {
+    background: #333;
+    font-family: Arial;
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+.menu {
+    background: #222;
+    padding: 15px;
+    text-align: center;
+}
+
+.menu button {
+    background: orange;
+    color: black;
+    padding: 8px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.menu button:hover {
+    background: darkorange;
+}
+
+.page {
+    display: none;
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.page.active {
+    display: block;
+}
+
+h1, h2 {
+    color: orange;
+}
+
+img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    background: #444;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid orange;
+}
+
+th {
+    background: orange;
+    color: black;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #444;
+    margin: 5px 0;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+input, button {
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 10px;
+    border: none;
+}
+
+input {
+    width: 100%;
+}
+
+.btn {
+    background: orange;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 10px 20px;
+}
+
+.btn:hover {
+    background: darkorange;
+}
